@@ -91,7 +91,8 @@ flowchart LR
 
 | Risk | What we do |
 |---|---|
-| **The official scripts have not been run by us.** Only their options were compared with our commands | `--smoke` first, on the machine of the main run |
+| The official scripts always send data to a GPU (`.to("cuda")` in `rewardbench/models/pipeline.py`), so the first health check stopped | `--smoke` loads `scripts/cpu_only/`, which sends this one call to the CPU. Passed on 28 December 2026: 10 prompts with each official script, one tiny random model. The main run does not load it |
+| The health check says nothing about GPU memory, speed or the real models | Start the main run with one small model: `--run --stages rm_v2 --only qwen3-0.6b` |
 | The smoke test does not cover the judges, because they need a GPU | Start the judges with `--stages judge --only phi-3.5-mini` |
 | The pinned package installs PyTorch for CUDA 13.0. Its README asks for NVIDIA driver 580 or newer | The script checks the driver and stops |
 | The 7B judge may not fit: vLLM may use 90% of 20 GB, and the weights take 15.2 GB | Lower `--vllm_max_seq_length`, or keep only the small judge and say so |

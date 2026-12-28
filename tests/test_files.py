@@ -106,3 +106,10 @@ def test_report_on_made_up_scores(tmp_path, monkeypatch):
     assert data["stages"]["judge"]["likes-a"]["first_place_effect"]["value"] == 1
     assert "never kept" not in (tmp_path / "out/summary.json").read_text()
     assert (tmp_path / "out/length_gap.png").exists()
+
+
+def test_only_the_health_check_uses_the_cpu_helper():
+    source = (run_main.ROOT / "scripts/run_main.py").read_text(encoding="utf-8")
+    before, inside = source.split("def smoke(work):")
+    inside, after = inside.split("def main():")
+    assert "scripts/cpu_only" in inside and "scripts/cpu_only" not in before + after

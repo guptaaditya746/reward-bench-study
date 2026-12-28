@@ -219,7 +219,7 @@ flowchart LR
 | One published file had repeated ids | The reader leaves uncertain matches out of the length tests and reports how many |
 | The official judge script does not save the place of the correct answer | It uses a fixed seed, so the place can be drawn again |
 | Two official commands cannot pin a data or model version | The launcher compares the version online with the planned one, and stops if it changed |
-| The health check with the official package has not been run yet | It is the first step of the main run |
+| The health check covers only the code path: both official scripts scored 10 prompts with a tiny random model on a CPU | GPU memory, speed and the judges are first tested at the start of the main run |
 
 ## 5. Limits
 

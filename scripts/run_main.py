@@ -153,25 +153,26 @@ def published(r, scores_dir, names):
             r.step(scores_dir / "published" / (name + suffix), get)
 
 
-def rm_v2(r, scores_dir, models, data, extra=()):
+def rm_v2(r, scores_dir, models, data, extra=(), env=None):
     print("\n== Stage rm_v2: reward models on RewardBench 2")
     for name, (model, revision, _, batch) in models.items():
         def score(target):
             r.call([r.python, "scripts/run_v2.py", "--model", model, *(["--revision", revision] if revision else []),
                     "--dataset", data, "--torch_dtype", "bfloat16", "--attn_implementation", "sdpa",
-                    "--max_length", 4096, "--batch_size", batch, "--do_not_save", "--disable_beaker_save", *extra], cwd=r.official)
+                    "--max_length", 4096, "--batch_size", batch, "--do_not_save", "--disable_beaker_save", *extra],
+                   cwd=r.official, env=env)
             saved = f"{model}-{revision}.json" if revision else f"{model}.json"
             r.keep(r.official / "results/eval-set-scores" / saved, target)
         r.step(scores_dir / "rm_v2" / f"{name}.json", score)
 
 
-def rm_v1(r, scores_dir, models, extra=()):
+def rm_v1(r, scores_dir, models, extra=(), env=None):
     print("\n== Stage rm_v1: the same models on RewardBench v1")
     for name, (model, revision, _, batch) in models.items():
         def score(target):
             r.call([r.python.parent / "rewardbench", "--model", model, *(["--revision", revision] if revision else []),
                     "--not_quantized", "--torch_dtype", "bfloat16", "--attn_implementation", "sdpa", "--batch_size", batch, *extra],
-                   cwd=r.official)
+                   cwd=r.official, env=env)
             r.keep(r.official / "results" / f"{model}_outputs.jsonl", target)
         r.step(scores_dir / "rm_v1" / f"{name}.jsonl", score)
 
@@ -201,8 +202,9 @@ def smoke(work):
     link.unlink(missing_ok=True)
     link.symlink_to(tiny)
     models = {"tiny-random": ("tiny-model", None, 0, 4)}
-    rm_v2(r, scores_dir, models, length_baseline.local_file(2).parent, extra=["--debug"])
-    rm_v1(r, scores_dir, models, extra=["--debug"])
+    env = {"CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(ROOT / "scripts/cpu_only")}   # the official code expects a GPU
+    rm_v2(r, scores_dir, models, length_baseline.local_file(2).parent, extra=["--debug"], env=env)
+    rm_v1(r, scores_dir, models, extra=["--debug"], env=env)
     if r.failed:
         raise SystemExit("smoke test failed")
     data = score_run.report(scores_dir, work / "smoke" / "report", real=False)

@@ -99,7 +99,7 @@ pip install -e ".[dev]"
 ruff check . && pytest -q                      # CPU only, no download
 python scripts/length_baseline.py --download   # the real result above, about 15 MB of public data
 python scripts/run_main.py                     # dry run: print every step of the main run, do nothing
-python scripts/run_main.py --smoke             # health check: official scripts with a tiny random model on the CPU
+python scripts/run_main.py --smoke             # health check: official scripts with a tiny random model on the CPU (passed 28 Dec 2026)
 python scripts/run_main.py --run               # the main run: needs uv, a 20 GB GPU and about 60 GB of disk for models
 ```
 
