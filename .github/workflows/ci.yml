@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    env:
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: Get the official code, to compare our formulas with it
+        run: |
+          git init -q "$RUNNER_TEMP/official"
+          git -C "$RUNNER_TEMP/official" fetch -q --depth 1 https://github.com/allenai/reward-bench 891b11dd9a77412df8fca276c2f0e9ce3ac355e4
+          git -C "$RUNNER_TEMP/official" checkout -q FETCH_HEAD
+      - run: pytest -q
+        env:
+          OFFICIAL_REPO: ${{ runner.temp }}/official
+      - name: Demo on made-up data
+        run: python scripts/demo.py
+      - name: Dry run of the main run
+        run: python scripts/run_main.py

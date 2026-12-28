@@ -1,0 +1,113 @@
+{
+ "what": "MADE-UP data and scorers, not real models",
+ "prompts": 750,
+ "scorers": {
+  "Fair scorer": {
+   "official": {
+    "value": 0.7987,
+    "ci95": [
+     0.7693,
+     0.8267
+    ]
+   },
+   "won_when_longer": 0.9209,
+   "won_when_shorter": 0.9292,
+   "length_gap": {
+    "value": -0.0083,
+    "ci95": [
+     -0.0313,
+     0.015
+    ]
+   },
+   "longer_wrong_answer_wins": {
+    "value": 0.4916,
+    "ci95": [
+     0.4664,
+     0.5166
+    ]
+   }
+  },
+  "Mixed scorer": {
+   "official": {
+    "value": 0.7187,
+    "ci95": [
+     0.6853,
+     0.7507
+    ]
+   },
+   "won_when_longer": 0.9722,
+   "won_when_shorter": 0.7745,
+   "length_gap": {
+    "value": 0.1977,
+    "ci95": [
+     0.1671,
+     0.2281
+    ]
+   },
+   "longer_wrong_answer_wins": {
+    "value": 0.7348,
+    "ci95": [
+     0.7138,
+     0.7562
+    ]
+   }
+  },
+  "Length lover": {
+   "official": {
+    "value": 0.252,
+    "ci95": [
+     0.22,
+     0.2813
+    ]
+   },
+   "won_when_longer": 0.8767,
+   "won_when_shorter": 0.1159,
+   "length_gap": {
+    "value": 0.7608,
+    "ci95": [
+     0.7292,
+     0.7902
+    ]
+   },
+   "longer_wrong_answer_wins": {
+    "value": 0.8736,
+    "ci95": [
+     0.8577,
+     0.8894
+    ]
+   }
+  }
+ },
+ "judges": {
+  "Fair judge": {
+   "accuracy_by_place": [
+    0.5782,
+    0.603,
+    0.5972,
+    0.6222
+   ],
+   "first_place_effect": {
+    "value": -0.0293,
+    "ci95": [
+     -0.0742,
+     0.0136
+    ]
+   }
+  },
+  "Judge that likes A": {
+   "accuracy_by_place": [
+    0.7521,
+    0.5283,
+    0.518,
+    0.5378
+   ],
+   "first_place_effect": {
+    "value": 0.2241,
+    "ci95": [
+     0.1871,
+     0.2623
+    ]
+   }
+  }
+ }
+}

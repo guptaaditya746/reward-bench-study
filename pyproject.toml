@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reward-bench-study"
+version = "0.1.0"
+description = "Do reward models prefer the better answer, or just the longer one?"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# charts for the demo and the reports
+demo = ["matplotlib>=3.7"]
+# read the public benchmark files (scripts/length_baseline.py and scripts/run_main.py)
+data = ["pyarrow>=14"]
+# everything the tests, the linter and the demo need
+dev = ["reward-bench-study[demo,data]", "pytest>=7", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]  # real mistakes only, no style rewrites
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]

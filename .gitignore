@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Output of scripts/demo.py
+demo_output/
+
+# Benchmark data, the official code and per-prompt scores of the main run: never commit these
+work/
