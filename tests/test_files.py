@@ -4,6 +4,7 @@ import json
 import numpy as np
 import pytest
 
+import dashboard
 import length_baseline
 import run_main
 import score_run
@@ -73,6 +74,23 @@ def test_a_failed_model_does_not_stop_the_others(tmp_path):
     assert runner.failed == ["a.json"] and (tmp_path / "b.json").exists()
 
 
+def test_dashboard_gets_one_point_per_step(tmp_path):
+    class Run:
+        rows = []
+
+        def log(self, row):
+            self.rows.append(row)
+
+    def fails(target):
+        raise OSError("out of memory")
+    runner = run_main.Runner(tmp_path, dry=False)
+    runner.progress = dashboard.Progress(Run())
+    runner.step(tmp_path / "a.json", fails)
+    runner.step(tmp_path / "b.json", lambda target: target.write_text("{}"))
+    runner.step(tmp_path / "b.json", fails)  # done before: no new point
+    assert [(r["steps_finished"], r["steps_failed"]) for r in Run.rows] == [(0, 1), (1, 1)]
+
+
 @pytest.mark.parametrize("numbers, expected", [
     (np.linspace(0.08, 0.12, 99), "yes"), (np.linspace(-0.12, -0.08, 99), "yes, but the other way round"),
     (np.linspace(-0.02, 0.03, 99), "small"), (np.linspace(0.01, 0.04, 99), "small"),
@@ -104,6 +122,10 @@ def test_report_on_made_up_scores(tmp_path, monkeypatch):
     assert data["stages"]["rm_v2"]["qwen3-0.6b"]["length"]["verdict"] == "yes"
     assert data["length_gap_0.6b_minus_8b"]["ci95"][0] > 0
     assert data["stages"]["judge"]["likes-a"]["first_place_effect"]["value"] == 1
+    sent = {name: numbers for name, _, numbers in dashboard.totals(data)}
+    assert set(sent) == {"rm_v2: qwen3-0.6b", "rm_v2: qwen3-8b", "judge: likes-a"}
+    assert sent["rm_v2: qwen3-0.6b"]["verdict"] == "yes" and sent["judge: likes-a"]["first_place_effect"] == 1
+    assert all(isinstance(v, (int, float)) or k == "verdict" for numbers in sent.values() for k, v in numbers.items())
     assert "never kept" not in (tmp_path / "out/summary.json").read_text()
     assert (tmp_path / "out/length_gap.png").exists()
 

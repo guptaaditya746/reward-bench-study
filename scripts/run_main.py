@@ -5,6 +5,7 @@
     python scripts/run_main.py --run           # everything: published scores, reward models, judges, report
     python scripts/run_main.py --run --stages published        # no GPU: only scores that others have published
     python scripts/run_main.py --run --only qwen3-0.6b         # one model
+    python scripts/run_main.py --run --wandb                   # also show progress and totals on Weights & Biases
 
 A stopped run can be started again: finished files are kept. Per-prompt files contain benchmark text and stay in the work
 folder, which git ignores. Only totals go to results/main_run/.
@@ -19,6 +20,7 @@ import sys
 import time
 import urllib.request
 
+import dashboard
 import length_baseline
 import score_run
 
@@ -46,7 +48,7 @@ MIN_DRIVER = 580             # the pinned package installs torch for CUDA 13.0
 
 class Runner:
     def __init__(self, work, dry):
-        self.work, self.dry, self.failed = work, dry, []
+        self.work, self.dry, self.failed, self.progress = work, dry, [], None
         self.official = work / "reward-bench"
         self.python = self.official / ".venv" / "bin" / "python"
 
@@ -66,9 +68,15 @@ class Runner:
             action(target)
             if not self.dry:
                 print(f"  finished {target.name} in {(time.time() - started) / 60:.1f} min")
+                self.tell(target, started, True)
         except (subprocess.CalledProcessError, OSError) as error:
             print(f"  FAILED {target.name}: {error}", file=sys.stderr)
             self.failed.append(target.name)
+            self.tell(target, started, False)
+
+    def tell(self, target, started, ok):
+        if self.progress:
+            self.progress.add(f"{target.parent.name}/{target.stem}", (time.time() - started) / 60, ok)
 
     def keep(self, made, target):
         """Move one per-prompt file out of the official folder, so that the next run cannot overwrite it."""
@@ -218,6 +226,7 @@ def main():
     parser.add_argument("--stages", nargs="+", choices=STAGES, default=STAGES)
     parser.add_argument("--only", nargs="+", choices=[*REWARD_MODELS, *JUDGES], help="only these models")
     parser.add_argument("--work", type=pathlib.Path, default=ROOT / "work", help="folder for code, data and per-prompt files")
+    parser.add_argument("--wandb", action="store_true", help="numbers only; needs wandb and a login")
     args = parser.parse_args()
     work = args.work.resolve()
     length_baseline.DATA = work / "data"
@@ -241,6 +250,8 @@ def main():
         check_revisions(args.stages, judges)
         if needs_gpu:
             check_gpu(r)
+        if args.wandb:
+            r.progress = dashboard.Progress(dashboard.start("progress", "progress", {"stages": list(args.stages), "models": list(chosen)}))
     scores_dir = work / "scores"
     if "published" in args.stages:
         published(r, scores_dir, models)
@@ -254,7 +265,11 @@ def main():
     if r.dry:
         print("\nTo start: python scripts/run_main.py --run")
         return
-    score_run.report(scores_dir, ROOT / "results" / "main_run")
+    if r.progress:
+        r.progress.run.finish()
+    data = score_run.report(scores_dir, ROOT / "results" / "main_run")
+    if args.wandb:
+        dashboard.send_totals(data)
     if r.failed:
         raise SystemExit(f"These steps failed: {r.failed}. Start the same command again to retry only them.")
 

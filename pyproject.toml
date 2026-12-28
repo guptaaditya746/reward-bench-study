@@ -14,6 +14,8 @@ dependencies = ["numpy>=1.24"]
 demo = ["matplotlib>=3.7"]
 # read the public benchmark files (scripts/length_baseline.py and scripts/run_main.py)
 data = ["pyarrow>=14"]
+# live progress on Weights & Biases (scripts/run_main.py --wandb)
+track = ["wandb>=0.18"]
 # everything the tests, the linter and the demo need
 dev = ["reward-bench-study[demo,data]", "pytest>=7", "ruff>=0.5"]
 

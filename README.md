@@ -103,6 +103,8 @@ python scripts/run_main.py --smoke             # health check: official scripts 
 python scripts/run_main.py --run               # the main run: needs uv, a 20 GB GPU and about 60 GB of disk for models
 ```
 
+Add `--wandb` to the main run to watch it on Weights & Biases (`pip install -e ".[track]"`). It sends progress and totals only, never a prompt or an answer.
+
 ## Limits
 
 - **No statement about any reward model yet.**

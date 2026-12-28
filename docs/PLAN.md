@@ -109,4 +109,5 @@ python scripts/run_main.py                                   # dry run
 python scripts/run_main.py --smoke                           # step 0
 python scripts/run_main.py --run --stages published          # step 1, no GPU
 python scripts/run_main.py --run                             # everything; finished steps are skipped
+python scripts/run_main.py --run --wandb                     # the same, with live progress on Weights & Biases
 ```

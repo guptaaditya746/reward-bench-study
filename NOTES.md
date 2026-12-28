@@ -190,6 +190,19 @@ flowchart LR
 - If I choose the limit after seeing the numbers, I can always find a story.
 - The verdicts are code (`verdict` in `scripts/score_run.py`), so I cannot bend them later without a visible change.
 
+### 3m. Watching a long run
+
+```mermaid
+flowchart LR
+    A["One step done<br/>(one model, one stage)"] --> B["W&B run 'progress':<br/>finished, failed, minutes"]
+    C["All steps done"] --> D["Report: totals<br/>and verdicts"]
+    D --> E["One W&B run<br/>per model"]
+```
+
+- The run can take many hours, so I want to see from outside whether it still moves. `--wandb` switches this on.
+- **Scores arrive only at the end.** During the run there is one point per finished step, not per prompt.
+- W&B gets numbers only. Per-prompt scores and texts stay in the work folder. State: tested with made-up scores, not used in a real run yet.
+
 ## 4. Results so far
 
 ### Real: length alone, no model (28 December 2026)
