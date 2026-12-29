@@ -1,8 +1,30 @@
 # Ideas log (RewardBench)
 
-Start with the published scores before booking a GPU. Follow the [run plan](PLAN.md) for the fixed tests and thresholds.
-
 ## To try
+
+Start with the [predefined study](PLAN.md). The second and third experiments are follow-ups. Freeze their data and decision rules separately before scoring.
+
+### 1. Does length predict which answers a reward model prefers?
+
+Run all five models on RewardBench 2. Compare accuracy when correct answers are longer versus shorter, then test which of two wrong answers scores higher. Compare against shortest-answer selection on matched prompts and examine the 0.6B to 8B gap. Repeat the eligible comparisons on v1.
+
+**Decision.** Use the plan’s five-point threshold and 99% paired prompt intervals. Both length tests must agree. Keep v1 secondary and report disagreements as inconclusive.
+
+### 2. Does extra wording alone change a reward score?
+
+Build short and expanded versions of the same answers with identical facts, reasoning and conclusions. Have blind reviewers reject meaning changes. Include equal-length paraphrases and genuinely improved answers as controls. Develop the editing protocol on separate prompts, then score all variants on held-out prompts from several subsets.
+
+**Decision.** Compare preference for expansion against the paraphrase control by prompt and model. Require a gap of at least five points with a corrected interval above zero and a positive response to genuine improvements. Report reviewer exclusions.
+
+### 3. Can rotating answer order reduce judge bias?
+
+First run the planned four-position test for both judges. Then compare a single verdict, four fixed-order repeats and four rotations mapped back to answer IDs. Use matched decoding settings and a fixed tie rule. Keep Ties outside the comparison.
+
+**Decision.** On reserved prompts with verified answer labels require higher accuracy than equal-cost repeats and a smaller first-position gap. Bootstrap complete prompts, report judge-specific intervals and measure tokens per additional correct choice.
+
+After each run, record the date, revision, split, compute used, paired scores, uncertainty and artifact link. Move the idea to the matching section below. Keep inconclusive results labelled as such.
+
+## Run setup
 
 1. **Can we reproduce published scores?** Run from the repo root with `uv` installed.
 
@@ -19,22 +41,16 @@ Start with the published scores before booking a GPU. Follow the [run plan](PLAN
    ```
 
    Save wall time, peak GPU memory, GPU type and prompt count. Check that every expected prompt has scores before running the rest. If memory runs out, record the batch size and the failing step.
-3. **Does length influence the choice?** Run `python scripts/run_main.py --run --stages rm_v2`. For each model, compare accuracy when the correct answer is longer versus shorter. Then check which of two wrong answers scores higher. Use the five subsets outside Ties. Require both tests to agree on direction and meet the plan's five-point and interval rules.
-4. **Can the model beat a simple shortcut?** Compare each model with picking the shortest answer on the same prompts, especially Focus. Record the paired difference by subset. Compare the 0.6B and 8B length gaps within the same model family.
-5. **Does the pattern repeat on v1?** Run `python scripts/run_main.py --run --stages rm_v1`. Record the length gap on the seven eligible subsets. Keep the RewardBench 2 verdict as the main result.
-6. **Does reading order change the judge's decision?** Start with `python scripts/run_main.py --run --stages judge --only phi-3.5-mini`. Compare accuracy in position A with the mean across B, C and D on matched prompts. Report overall accuracy alongside the gap. Try the second judge once the first run fits.
-
-Move each finished idea below with the date, model revision, result path, effect, interval and GPU time. Use the [planned verdicts](PLAN.md) for uncertain outcomes.
 
 ## Tried: worked
 
 | Idea | Result | Note |
 | --- | --- | --- |
-| Score by length alone | Shortest wins on 52.7% of 495 Focus prompts. Chance is 25%. | [Length baseline](../results/length_baseline.json). This measures the dataset. |
-| Run both official scripts on CPU with a tiny random model | 10 prompts per script passed on 28 December 2026 | Checks execution only. Real model scores are pending. |
+| Score by length alone | Shortest wins on 52.7% of 495 Focus prompts against 25% chance | [Length baseline](../results/length_baseline.json) |
+| CPU health check | 10 prompts per official script passed with a random model | [Execution check](PLAN.md) |
 
 ## Tried: did not work (and why)
 
 | Idea | Result | Why |
 | --- | --- | --- |
-| Run the original health check on CPU | Stopped before scoring | The official pipeline sends inputs to CUDA. The smoke test now uses the CPU override described in the [plan](PLAN.md). |
+| Original CPU health check | Stopped before scoring | The official pipeline sends inputs to CUDA. The smoke test now uses a CPU override. |
