@@ -2,13 +2,13 @@
 
 <p align="center"><i>Do reward models prefer the better answer, or just the longer one?<br/>And do LLM judges prefer the answer they read first?</i></p>
 
-<p align="center"><img alt="status: prepared, main run not done" src="https://img.shields.io/badge/status-prepared,%20main%20run%20not%20done-orange"> <img alt="benchmark: RewardBench" src="https://img.shields.io/badge/benchmark-RewardBench%20v1%20and%202-4c6ef5"> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
+<p align="center"><img alt="status: reward models scored, judges open" src="https://img.shields.io/badge/status-reward%20models%20scored,%20judges%20open-blue"> <img alt="benchmark: RewardBench" src="https://img.shields.io/badge/benchmark-RewardBench%20v1%20and%202-4c6ef5"> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
 
-<p align="center"><img src="docs/figures/length_baseline.png" alt="Official scores of the rules longest answer wins and shortest answer wins, against random guessing" width="92%"></p>
+<p align="center"><img src="docs/figures/length_result.png" alt="Two length tests for five reward models: the three small ones like long answers, the two larger ones are not clear" width="92%"></p>
 
 **TL;DR.** A **reward model** gives an answer a score. These scores train chatbots, so a taste for long answers would be copied by the chatbot.
-We test this taste on [RewardBench](https://github.com/allenai/reward-bench). **No reward model has been scored yet.**
-Done so far: the tests, the plan, and one real result without any model. Length alone already says a lot about which answer is correct.
+We tested this taste on [RewardBench](https://github.com/allenai/reward-bench) with five open models. **The three small ones (0.6B to 2B) like long answers. For the 4B and 8B models it is not clear.**
+Length alone also says a lot about which answer is correct.
 On the subset *Focus*, the rule "always pick the shortest answer" is right 53% of the time. Guessing gives 25%.
 
 **Preparing for an interview?** Read [NOTES.md](NOTES.md): every idea with a picture, and questions with answers.
@@ -20,10 +20,33 @@ On the subset *Focus*, the rule "always pick the shortest answer" is right 53% o
 | Official scoring of RewardBench v1 and 2 in plain code | done, gives the same numbers as the official functions on random input |
 | Baselines without a model, on the public data | **done, real result** (below) |
 | Tests for length, reading order and calibration | done, checked on made-up scorers |
-| One command for the main run | written; only the dry run was tried, not the official package itself |
-| Scores of 5 reward models and 2 judges | **not done** |
+| Scores of 5 reward models with the official package | **done, real result** (below) |
+| Scores of 2 judges, reading order | **not done** |
+
+## Real result: do reward models like long answers?
+
+29 December 2026, our own run with the official package on one 20 GB GPU slice, 1,865 prompts per model.
+
+| Model | RewardBench 2 score | Test 1: length gap | Test 2: longer of two wrong answers | Likes length? |
+| :-- | --: | --: | --: | :-- |
+| Qwen3 0.6B | 0.610 | +8.8 [+4.4, +13.6] | +6.8 [+4.2, +9.3] | **yes** |
+| Qwen3 1.7B | 0.680 | +11.7 [+7.3, +16.1] | +7.0 [+4.4, +9.7] | **yes** |
+| GRM Gemma-2 2B | 0.595 | +7.7 [+2.7, +12.4] | +5.5 [+2.9, +8.2] | **yes** |
+| Qwen3 4B | 0.753 | +4.7 [+0.6, +8.6] | +4.5 [+1.8, +7.0] | not clear |
+| Qwen3 8B | 0.782 | +2.4 [−1.8, +6.3] | +2.9 [+0.1, +5.4] | not clear |
+
+<sub>Points above no preference, with 99% intervals. "Yes" needs both tests: interval above zero and at least 5 points.</sub>
+
+- **Test 1** compares how often the correct answer wins when it is longer and when it is shorter. **Test 2** uses two wrong answers, so being correct cannot explain the choice.
+- **Larger helps in this family.** The length gap of the 0.6B model is 6.4 points larger than that of the 8B model (95% interval 3.0 to 10.0). This compares one model family, so it is no general law.
+- **"Not clear" does not mean "no".** Both estimates are above zero for the 4B and 8B models, but too small or too uncertain for our rule.
+- **The older benchmark agrees for Qwen3**, 0.6B and 1.7B yes, 4B and 8B not clear. For GRM it is not clear there (+2.1). It has only the first test, so it counts as a side result.
+- **Skill is real in almost every case:** the models beat the rule "shortest answer wins" on all five subsets. One exception: for GRM on *Precise IF* the gain is not clear (+6.9 [−3.1, +17.5]).
+- **Check:** our scoring gives the published subset scores of all five models exactly. Our own runs differ from the published totals by at most 0.2 points.
 
 ## Real result: rules that see only the length
+
+![Official scores of the rules longest answer wins and shortest answer wins](docs/figures/length_baseline.png)
 
 28 December 2026, public data, no model, no GPU. The rules know the number of characters of each answer and nothing else.
 
@@ -41,7 +64,7 @@ On the subset *Focus*, the rule "always pick the shortest answer" is right 53% o
 - **Chance is 21%, not 25%, for the total of version 2.** One of the six subsets, *Ties*, is scored differently, and guessing gives about 1% there.
 - This says something about the **benchmark**, not about any reward model.
 
-## How we will test the models
+## How we test the models
 
 ```mermaid
 flowchart LR

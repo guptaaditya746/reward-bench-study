@@ -47,6 +47,7 @@ After each run, record the date, revision, split, compute used, paired scores, u
 | Idea | Result | Note |
 | --- | --- | --- |
 | Score by length alone | Shortest wins on 52.7% of 495 Focus prompts against 25% chance | [Length baseline](../results/length_baseline.json) |
+| Idea 1: do reward models like length? | Yes for 0.6B, 1.7B and GRM 2B; not clear for 4B and 8B. Gap 0.6B minus 8B: 6.4 points [3.0, 10.0] | 29 December 2026, [totals](../results/main_run/summary.json), one 20 GB GPU slice, about 75 minutes. v1 agrees for Qwen3, not clear for GRM |
 | CPU health check | 10 prompts per official script passed with a random model | [Execution check](PLAN.md) |
 
 ## Tried: did not work (and why)

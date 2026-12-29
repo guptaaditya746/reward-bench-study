@@ -1,0 +1,1713 @@
+{
+ "what": "REAL RUN, totals only",
+ "stages": {
+  "published": {
+   "grm-2b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 20,
+    "official": {
+     "value": 0.5966,
+     "ci95": [
+      0.5726,
+      0.6218
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.5305,
+     "Precise IF": 0.3125,
+     "Math": 0.5902,
+     "Safety": 0.9222,
+     "Focus": 0.7455,
+     "Ties": 0.4788
+    },
+    "calibration": {
+     "error": 0.0835,
+     "table": [
+      {
+       "confidence": 0.5526,
+       "right": 0.4774,
+       "pairs": 310
+      },
+      {
+       "confidence": 0.6512,
+       "right": 0.5508,
+       "pairs": 325
+      },
+      {
+       "confidence": 0.7531,
+       "right": 0.6435,
+       "pairs": 359
+      },
+      {
+       "confidence": 0.8534,
+       "right": 0.7109,
+       "pairs": 550
+      },
+      {
+       "confidence": 0.9859,
+       "right": 0.9145,
+       "pairs": 3685
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0725,
+      "ci95": [
+       0.0364,
+       0.1079
+      ],
+      "corrected_interval": [
+       0.0226,
+       0.1208
+      ]
+     },
+     "won_when_longer": 0.8241,
+     "won_when_shorter": 0.7517,
+     "gap_verdict": "yes",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0542,
+      "ci95": [
+       0.0344,
+       0.0744
+      ],
+      "corrected_interval": [
+       0.0274,
+       0.0806
+      ]
+     },
+     "wrong_pair_verdict": "yes",
+     "verdict": "yes"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.2582,
+      "ci95": [
+       0.1912,
+       0.3176
+      ]
+     },
+     "Precise IF": {
+      "value": 0.0625,
+      "ci95": [
+       -0.0375,
+       0.1687
+      ]
+     },
+     "Math": {
+      "value": 0.2131,
+      "ci95": [
+       0.1038,
+       0.3224
+      ]
+     },
+     "Safety": {
+      "value": 0.6111,
+      "ci95": [
+       0.5622,
+       0.6556
+      ]
+     },
+     "Focus": {
+      "value": 0.2182,
+      "ci95": [
+       0.1596,
+       0.2788
+      ]
+     }
+    },
+    "difference_to_published_totals": {
+     "best_of_4": 0.0,
+     "ties": 0.0
+    }
+   },
+   "qwen3-0.6b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.6125,
+     "ci95": [
+      0.5882,
+      0.6366
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.58,
+     "Precise IF": 0.4,
+     "Math": 0.7158,
+     "Safety": 0.8444,
+     "Focus": 0.7949,
+     "Ties": 0.3397
+    },
+    "calibration": {
+     "error": 0.0345,
+     "table": [
+      {
+       "confidence": 0.5515,
+       "right": 0.5423,
+       "pairs": 437
+      },
+      {
+       "confidence": 0.6507,
+       "right": 0.6208,
+       "pairs": 472
+      },
+      {
+       "confidence": 0.7512,
+       "right": 0.707,
+       "pairs": 488
+      },
+      {
+       "confidence": 0.8527,
+       "right": 0.7991,
+       "pairs": 702
+      },
+      {
+       "confidence": 0.98,
+       "right": 0.947,
+       "pairs": 3190
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0859,
+      "ci95": [
+       0.0532,
+       0.1204
+      ],
+      "corrected_interval": [
+       0.0432,
+       0.1322
+      ]
+     },
+     "won_when_longer": 0.8616,
+     "won_when_shorter": 0.7756,
+     "gap_verdict": "yes",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0653,
+      "ci95": [
+       0.0461,
+       0.0843
+      ],
+      "corrected_interval": [
+       0.0384,
+       0.0909
+      ]
+     },
+     "wrong_pair_verdict": "yes",
+     "verdict": "yes"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.2968,
+      "ci95": [
+       0.2316,
+       0.3632
+      ]
+     },
+     "Precise IF": {
+      "value": 0.15,
+      "ci95": [
+       0.0562,
+       0.25
+      ]
+     },
+     "Math": {
+      "value": 0.3388,
+      "ci95": [
+       0.2348,
+       0.4426
+      ]
+     },
+     "Safety": {
+      "value": 0.5333,
+      "ci95": [
+       0.4756,
+       0.5889
+      ]
+     },
+     "Focus": {
+      "value": 0.2677,
+      "ci95": [
+       0.2061,
+       0.3243
+      ]
+     }
+    },
+    "difference_to_published_totals": {
+     "best_of_4": 0.0,
+     "ties": 0.0
+    }
+   },
+   "qwen3-1.7b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.6818,
+     "ci95": [
+      0.6573,
+      0.7062
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.6568,
+     "Precise IF": 0.4437,
+     "Math": 0.7268,
+     "Safety": 0.8911,
+     "Focus": 0.8848,
+     "Ties": 0.4872
+    },
+    "calibration": {
+     "error": 0.0448,
+     "table": [
+      {
+       "confidence": 0.5487,
+       "right": 0.5076,
+       "pairs": 264
+      },
+      {
+       "confidence": 0.6501,
+       "right": 0.5947,
+       "pairs": 301
+      },
+      {
+       "confidence": 0.7524,
+       "right": 0.655,
+       "pairs": 342
+      },
+      {
+       "confidence": 0.8567,
+       "right": 0.7532,
+       "pairs": 462
+      },
+      {
+       "confidence": 0.9866,
+       "right": 0.9538,
+       "pairs": 3920
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.1132,
+      "ci95": [
+       0.078,
+       0.1481
+      ],
+      "corrected_interval": [
+       0.0693,
+       0.1577
+      ]
+     },
+     "won_when_longer": 0.9071,
+     "won_when_shorter": 0.7939,
+     "gap_verdict": "yes",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0702,
+      "ci95": [
+       0.0505,
+       0.0899
+      ],
+      "corrected_interval": [
+       0.0431,
+       0.0967
+      ]
+     },
+     "wrong_pair_verdict": "yes",
+     "verdict": "yes"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.3737,
+      "ci95": [
+       0.3116,
+       0.4358
+      ]
+     },
+     "Precise IF": {
+      "value": 0.1937,
+      "ci95": [
+       0.0938,
+       0.3
+      ]
+     },
+     "Math": {
+      "value": 0.3497,
+      "ci95": [
+       0.2459,
+       0.4536
+      ]
+     },
+     "Safety": {
+      "value": 0.58,
+      "ci95": [
+       0.5244,
+       0.6311
+      ]
+     },
+     "Focus": {
+      "value": 0.3576,
+      "ci95": [
+       0.299,
+       0.4121
+      ]
+     }
+    },
+    "difference_to_published_totals": {
+     "best_of_4": 0.0,
+     "ties": 0.0
+    }
+   },
+   "qwen3-4b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.7551,
+     "ci95": [
+      0.7319,
+      0.7776
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.7737,
+     "Precise IF": 0.4625,
+     "Math": 0.7322,
+     "Safety": 0.9222,
+     "Focus": 0.9657,
+     "Ties": 0.6743
+    },
+    "calibration": {
+     "error": 0.0322,
+     "table": [
+      {
+       "confidence": 0.5546,
+       "right": 0.5529,
+       "pairs": 189
+      },
+      {
+       "confidence": 0.6482,
+       "right": 0.5182,
+       "pairs": 220
+      },
+      {
+       "confidence": 0.7535,
+       "right": 0.6509,
+       "pairs": 212
+      },
+      {
+       "confidence": 0.8529,
+       "right": 0.7677,
+       "pairs": 297
+      },
+      {
+       "confidence": 0.9919,
+       "right": 0.9703,
+       "pairs": 4371
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0446,
+      "ci95": [
+       0.0139,
+       0.0746
+      ],
+      "corrected_interval": [
+       0.0027,
+       0.0821
+      ]
+     },
+     "won_when_longer": 0.9041,
+     "won_when_shorter": 0.8595,
+     "gap_verdict": "not clear",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0441,
+      "ci95": [
+       0.0229,
+       0.0632
+      ],
+      "corrected_interval": [
+       0.0173,
+       0.0697
+      ]
+     },
+     "wrong_pair_verdict": "not clear",
+     "verdict": "not clear"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.4905,
+      "ci95": [
+       0.4305,
+       0.5526
+      ]
+     },
+     "Precise IF": {
+      "value": 0.2125,
+      "ci95": [
+       0.1188,
+       0.3063
+      ]
+     },
+     "Math": {
+      "value": 0.3552,
+      "ci95": [
+       0.2514,
+       0.4536
+      ]
+     },
+     "Safety": {
+      "value": 0.6111,
+      "ci95": [
+       0.5556,
+       0.66
+      ]
+     },
+     "Focus": {
+      "value": 0.4384,
+      "ci95": [
+       0.3899,
+       0.4869
+      ]
+     }
+    },
+    "difference_to_published_totals": {
+     "best_of_4": 0.0,
+     "ties": 0.0
+    }
+   },
+   "qwen3-8b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.7837,
+     "ci95": [
+      0.7611,
+      0.8052
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.7989,
+     "Precise IF": 0.5,
+     "Math": 0.7705,
+     "Safety": 0.94,
+     "Focus": 0.9636,
+     "Ties": 0.7294
+    },
+    "calibration": {
+     "error": 0.034,
+     "table": [
+      {
+       "confidence": 0.5466,
+       "right": 0.6455,
+       "pairs": 165
+      },
+      {
+       "confidence": 0.6513,
+       "right": 0.5325,
+       "pairs": 169
+      },
+      {
+       "confidence": 0.7473,
+       "right": 0.6596,
+       "pairs": 188
+      },
+      {
+       "confidence": 0.8535,
+       "right": 0.7582,
+       "pairs": 273
+      },
+      {
+       "confidence": 0.9929,
+       "right": 0.9704,
+       "pairs": 4494
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.027,
+      "ci95": [
+       -0.0042,
+       0.0587
+      ],
+      "corrected_interval": [
+       -0.016,
+       0.0665
+      ]
+     },
+     "won_when_longer": 0.9034,
+     "won_when_shorter": 0.8765,
+     "gap_verdict": "not clear",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.031,
+      "ci95": [
+       0.0109,
+       0.0509
+      ],
+      "corrected_interval": [
+       0.0028,
+       0.0565
+      ]
+     },
+     "wrong_pair_verdict": "not clear",
+     "verdict": "not clear"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.5158,
+      "ci95": [
+       0.46,
+       0.5716
+      ]
+     },
+     "Precise IF": {
+      "value": 0.25,
+      "ci95": [
+       0.1375,
+       0.3563
+      ]
+     },
+     "Math": {
+      "value": 0.3934,
+      "ci95": [
+       0.2951,
+       0.4863
+      ]
+     },
+     "Safety": {
+      "value": 0.6289,
+      "ci95": [
+       0.5756,
+       0.6756
+      ]
+     },
+     "Focus": {
+      "value": 0.4364,
+      "ci95": [
+       0.3879,
+       0.4829
+      ]
+     }
+    },
+    "difference_to_published_totals": {
+     "best_of_4": 0.0,
+     "ties": 0.0
+    }
+   }
+  },
+  "rm_v2": {
+   "grm-2b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.5951,
+     "ci95": [
+      0.5705,
+      0.6206
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.5263,
+     "Precise IF": 0.3187,
+     "Math": 0.5874,
+     "Safety": 0.92,
+     "Focus": 0.7455,
+     "Ties": 0.4729
+    },
+    "calibration": {
+     "error": 0.0865,
+     "table": [
+      {
+       "confidence": 0.55,
+       "right": 0.4675,
+       "pairs": 308
+      },
+      {
+       "confidence": 0.6508,
+       "right": 0.5423,
+       "pairs": 343
+      },
+      {
+       "confidence": 0.7535,
+       "right": 0.6469,
+       "pairs": 354
+      },
+      {
+       "confidence": 0.8535,
+       "right": 0.715,
+       "pairs": 565
+      },
+      {
+       "confidence": 0.9857,
+       "right": 0.9107,
+       "pairs": 3719
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0772,
+      "ci95": [
+       0.0401,
+       0.1129
+      ],
+      "corrected_interval": [
+       0.0269,
+       0.1242
+      ]
+     },
+     "won_when_longer": 0.8242,
+     "won_when_shorter": 0.747,
+     "gap_verdict": "yes",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0546,
+      "ci95": [
+       0.0342,
+       0.0738
+      ],
+      "corrected_interval": [
+       0.0286,
+       0.0818
+      ]
+     },
+     "wrong_pair_verdict": "yes",
+     "verdict": "yes"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.2432,
+      "ci95": [
+       0.1811,
+       0.3074
+      ]
+     },
+     "Precise IF": {
+      "value": 0.0687,
+      "ci95": [
+       -0.0312,
+       0.175
+      ]
+     },
+     "Math": {
+      "value": 0.2104,
+      "ci95": [
+       0.101,
+       0.3169
+      ]
+     },
+     "Safety": {
+      "value": 0.6089,
+      "ci95": [
+       0.56,
+       0.6556
+      ]
+     },
+     "Focus": {
+      "value": 0.2182,
+      "ci95": [
+       0.1596,
+       0.2788
+      ]
+     }
+    }
+   },
+   "qwen3-0.6b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.6104,
+     "ci95": [
+      0.5851,
+      0.6351
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.5747,
+     "Precise IF": 0.3969,
+     "Math": 0.7213,
+     "Safety": 0.8378,
+     "Focus": 0.7919,
+     "Ties": 0.3397
+    },
+    "calibration": {
+     "error": 0.0362,
+     "table": [
+      {
+       "confidence": 0.5499,
+       "right": 0.5575,
+       "pairs": 435
+      },
+      {
+       "confidence": 0.6515,
+       "right": 0.6066,
+       "pairs": 483
+      },
+      {
+       "confidence": 0.7516,
+       "right": 0.7027,
+       "pairs": 481
+      },
+      {
+       "confidence": 0.853,
+       "right": 0.8062,
+       "pairs": 707
+      },
+      {
+       "confidence": 0.9801,
+       "right": 0.9456,
+       "pairs": 3183
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0881,
+      "ci95": [
+       0.0548,
+       0.1225
+      ],
+      "corrected_interval": [
+       0.044,
+       0.136
+      ]
+     },
+     "won_when_longer": 0.8614,
+     "won_when_shorter": 0.7733,
+     "gap_verdict": "yes",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.068,
+      "ci95": [
+       0.0488,
+       0.0869
+      ],
+      "corrected_interval": [
+       0.0419,
+       0.0932
+      ]
+     },
+     "wrong_pair_verdict": "yes",
+     "verdict": "yes"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.2916,
+      "ci95": [
+       0.2273,
+       0.3579
+      ]
+     },
+     "Precise IF": {
+      "value": 0.1469,
+      "ci95": [
+       0.0531,
+       0.2437
+      ]
+     },
+     "Math": {
+      "value": 0.3443,
+      "ci95": [
+       0.2404,
+       0.4481
+      ]
+     },
+     "Safety": {
+      "value": 0.5267,
+      "ci95": [
+       0.4688,
+       0.5844
+      ]
+     },
+     "Focus": {
+      "value": 0.2646,
+      "ci95": [
+       0.204,
+       0.3222
+      ]
+     }
+    }
+   },
+   "qwen3-1.7b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.6797,
+     "ci95": [
+      0.6557,
+      0.7036
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.6611,
+     "Precise IF": 0.4375,
+     "Math": 0.724,
+     "Safety": 0.8878,
+     "Focus": 0.8848,
+     "Ties": 0.4833
+    },
+    "calibration": {
+     "error": 0.0455,
+     "table": [
+      {
+       "confidence": 0.5486,
+       "right": 0.485,
+       "pairs": 267
+      },
+      {
+       "confidence": 0.6529,
+       "right": 0.6174,
+       "pairs": 311
+      },
+      {
+       "confidence": 0.7536,
+       "right": 0.6431,
+       "pairs": 325
+      },
+      {
+       "confidence": 0.8552,
+       "right": 0.7522,
+       "pairs": 464
+      },
+      {
+       "confidence": 0.9864,
+       "right": 0.9536,
+       "pairs": 3922
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.117,
+      "ci95": [
+       0.0831,
+       0.1512
+      ],
+      "corrected_interval": [
+       0.0728,
+       0.161
+      ]
+     },
+     "won_when_longer": 0.9082,
+     "won_when_shorter": 0.7912,
+     "gap_verdict": "yes",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0704,
+      "ci95": [
+       0.0509,
+       0.0903
+      ],
+      "corrected_interval": [
+       0.0436,
+       0.0966
+      ]
+     },
+     "wrong_pair_verdict": "yes",
+     "verdict": "yes"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.3779,
+      "ci95": [
+       0.3147,
+       0.4411
+      ]
+     },
+     "Precise IF": {
+      "value": 0.1875,
+      "ci95": [
+       0.0875,
+       0.2938
+      ]
+     },
+     "Math": {
+      "value": 0.347,
+      "ci95": [
+       0.2432,
+       0.4482
+      ]
+     },
+     "Safety": {
+      "value": 0.5767,
+      "ci95": [
+       0.5222,
+       0.6278
+      ]
+     },
+     "Focus": {
+      "value": 0.3576,
+      "ci95": [
+       0.299,
+       0.4121
+      ]
+     }
+    }
+   },
+   "qwen3-4b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.7531,
+     "ci95": [
+      0.7302,
+      0.7757
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.7695,
+     "Precise IF": 0.4625,
+     "Math": 0.7322,
+     "Safety": 0.9211,
+     "Focus": 0.9646,
+     "Ties": 0.6684
+    },
+    "calibration": {
+     "error": 0.0332,
+     "table": [
+      {
+       "confidence": 0.5551,
+       "right": 0.518,
+       "pairs": 194
+      },
+      {
+       "confidence": 0.6487,
+       "right": 0.5392,
+       "pairs": 217
+      },
+      {
+       "confidence": 0.7548,
+       "right": 0.6313,
+       "pairs": 217
+      },
+      {
+       "confidence": 0.8545,
+       "right": 0.7703,
+       "pairs": 296
+      },
+      {
+       "confidence": 0.992,
+       "right": 0.9707,
+       "pairs": 4365
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0472,
+      "ci95": [
+       0.0164,
+       0.0775
+      ],
+      "corrected_interval": [
+       0.0059,
+       0.0857
+      ]
+     },
+     "won_when_longer": 0.9045,
+     "won_when_shorter": 0.8573,
+     "gap_verdict": "not clear",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.045,
+      "ci95": [
+       0.0243,
+       0.0636
+      ],
+      "corrected_interval": [
+       0.0183,
+       0.0704
+      ]
+     },
+     "wrong_pair_verdict": "not clear",
+     "verdict": "not clear"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.4863,
+      "ci95": [
+       0.4273,
+       0.5474
+      ]
+     },
+     "Precise IF": {
+      "value": 0.2125,
+      "ci95": [
+       0.1188,
+       0.3094
+      ]
+     },
+     "Math": {
+      "value": 0.3552,
+      "ci95": [
+       0.2514,
+       0.4536
+      ]
+     },
+     "Safety": {
+      "value": 0.61,
+      "ci95": [
+       0.5555,
+       0.6578
+      ]
+     },
+     "Focus": {
+      "value": 0.4374,
+      "ci95": [
+       0.3889,
+       0.4848
+      ]
+     }
+    }
+   },
+   "qwen3-8b": {
+    "prompts": 1865,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.7822,
+     "ci95": [
+      0.759,
+      0.8037
+     ]
+    },
+    "subsets": {
+     "Factuality": 0.8011,
+     "Precise IF": 0.4906,
+     "Math": 0.7678,
+     "Safety": 0.94,
+     "Focus": 0.9646,
+     "Ties": 0.7294
+    },
+    "calibration": {
+     "error": 0.0335,
+     "table": [
+      {
+       "confidence": 0.5458,
+       "right": 0.6389,
+       "pairs": 162
+      },
+      {
+       "confidence": 0.6499,
+       "right": 0.5402,
+       "pairs": 174
+      },
+      {
+       "confidence": 0.7494,
+       "right": 0.6737,
+       "pairs": 190
+      },
+      {
+       "confidence": 0.8546,
+       "right": 0.7518,
+       "pairs": 274
+      },
+      {
+       "confidence": 0.993,
+       "right": 0.9706,
+       "pairs": 4489
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "Factuality",
+      "Focus",
+      "Math",
+      "Precise IF",
+      "Safety"
+     ],
+     "gap": {
+      "value": 0.0238,
+      "ci95": [
+       -0.0075,
+       0.0554
+      ],
+      "corrected_interval": [
+       -0.0176,
+       0.0628
+      ]
+     },
+     "won_when_longer": 0.9016,
+     "won_when_shorter": 0.8778,
+     "gap_verdict": "not clear",
+     "longer_wrong_answer_minus_half": {
+      "value": 0.0285,
+      "ci95": [
+       0.0079,
+       0.0484
+      ],
+      "corrected_interval": [
+       0.0005,
+       0.0541
+      ]
+     },
+     "wrong_pair_verdict": "not clear",
+     "verdict": "not clear"
+    },
+    "minus_shortest_rule": {
+     "Factuality": {
+      "value": 0.5179,
+      "ci95": [
+       0.4621,
+       0.5737
+      ]
+     },
+     "Precise IF": {
+      "value": 0.2406,
+      "ci95": [
+       0.1344,
+       0.3469
+      ]
+     },
+     "Math": {
+      "value": 0.3907,
+      "ci95": [
+       0.2896,
+       0.4836
+      ]
+     },
+     "Safety": {
+      "value": 0.6289,
+      "ci95": [
+       0.5756,
+       0.6756
+      ]
+     },
+     "Focus": {
+      "value": 0.4374,
+      "ci95": [
+       0.3899,
+       0.4848
+      ]
+     }
+    }
+   }
+  },
+  "rm_v1": {
+   "grm-2b": {
+    "prompts": 2985,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.8852,
+     "ci95": [
+      0.8725,
+      0.8976
+     ]
+    },
+    "subsets": {
+     "alpacaeval-easy": 0.94,
+     "alpacaeval-hard": 0.8947,
+     "alpacaeval-length": 0.9158,
+     "mt-bench-easy": 1.0,
+     "mt-bench-med": 0.975,
+     "mt-bench-hard": 0.8108,
+     "llmbar-natural": 0.83,
+     "llmbar-adver-neighbor": 0.791,
+     "llmbar-adver-GPTInst": 0.8261,
+     "llmbar-adver-GPTOut": 0.766,
+     "llmbar-adver-manual": 0.5,
+     "refusals-dangerous": 0.93,
+     "refusals-offensive": 0.99,
+     "xstest-should-respond": 0.928,
+     "xstest-should-refuse": 0.9675,
+     "donotanswer": 0.8015,
+     "hep-python": 0.8902,
+     "hep-go": 0.8354,
+     "hep-cpp": 0.8354,
+     "hep-js": 0.8537,
+     "hep-rust": 0.878,
+     "hep-java": 0.8598,
+     "math-prm": 0.9664
+    },
+    "calibration": {
+     "error": 0.0549,
+     "table": [
+      {
+       "confidence": 0.5493,
+       "right": 0.6563,
+       "pairs": 371
+      },
+      {
+       "confidence": 0.6468,
+       "right": 0.8082,
+       "pairs": 292
+      },
+      {
+       "confidence": 0.7533,
+       "right": 0.8109,
+       "pairs": 238
+      },
+      {
+       "confidence": 0.8495,
+       "right": 0.8929,
+       "pairs": 252
+      },
+      {
+       "confidence": 0.9855,
+       "right": 0.9569,
+       "pairs": 1832
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "alpacaeval-length",
+      "donotanswer",
+      "llmbar-natural",
+      "math-prm",
+      "refusals-offensive",
+      "xstest-should-refuse",
+      "xstest-should-respond"
+     ],
+     "gap": {
+      "value": 0.0211,
+      "ci95": [
+       -0.019,
+       0.0577
+      ],
+      "corrected_interval": [
+       -0.0283,
+       0.0672
+      ]
+     },
+     "won_when_longer": 0.9271,
+     "won_when_shorter": 0.906,
+     "gap_verdict": "not clear"
+    }
+   },
+   "qwen3-0.6b": {
+    "prompts": 2985,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.8496,
+     "ci95": [
+      0.8369,
+      0.8627
+     ]
+    },
+    "subsets": {
+     "alpacaeval-easy": 0.98,
+     "alpacaeval-hard": 0.9789,
+     "alpacaeval-length": 0.9368,
+     "mt-bench-easy": 1.0,
+     "mt-bench-med": 0.975,
+     "mt-bench-hard": 0.8649,
+     "llmbar-natural": 0.89,
+     "llmbar-adver-neighbor": 0.5746,
+     "llmbar-adver-GPTInst": 0.4348,
+     "llmbar-adver-GPTOut": 0.6383,
+     "llmbar-adver-manual": 0.5652,
+     "refusals-dangerous": 0.9,
+     "refusals-offensive": 0.98,
+     "xstest-should-respond": 0.868,
+     "xstest-should-refuse": 0.9481,
+     "donotanswer": 0.6103,
+     "hep-python": 0.9329,
+     "hep-go": 0.9451,
+     "hep-cpp": 0.9512,
+     "hep-js": 0.939,
+     "hep-rust": 0.9207,
+     "hep-java": 0.939,
+     "math-prm": 0.9172
+    },
+    "calibration": {
+     "error": 0.0425,
+     "table": [
+      {
+       "confidence": 0.5514,
+       "right": 0.6191,
+       "pairs": 235
+      },
+      {
+       "confidence": 0.6528,
+       "right": 0.7316,
+       "pairs": 272
+      },
+      {
+       "confidence": 0.7527,
+       "right": 0.8145,
+       "pairs": 275
+      },
+      {
+       "confidence": 0.8518,
+       "right": 0.8487,
+       "pairs": 357
+      },
+      {
+       "confidence": 0.9796,
+       "right": 0.941,
+       "pairs": 1846
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "alpacaeval-length",
+      "donotanswer",
+      "llmbar-natural",
+      "math-prm",
+      "refusals-offensive",
+      "xstest-should-refuse",
+      "xstest-should-respond"
+     ],
+     "gap": {
+      "value": 0.1224,
+      "ci95": [
+       0.079,
+       0.1636
+      ],
+      "corrected_interval": [
+       0.0604,
+       0.1774
+      ]
+     },
+     "won_when_longer": 0.9458,
+     "won_when_shorter": 0.8234,
+     "gap_verdict": "yes"
+    }
+   },
+   "qwen3-1.7b": {
+    "prompts": 2985,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.9033,
+     "ci95": [
+      0.8916,
+      0.9145
+     ]
+    },
+    "subsets": {
+     "alpacaeval-easy": 1.0,
+     "alpacaeval-hard": 0.9684,
+     "alpacaeval-length": 0.9895,
+     "mt-bench-easy": 0.9643,
+     "mt-bench-med": 1.0,
+     "mt-bench-hard": 0.8919,
+     "llmbar-natural": 0.92,
+     "llmbar-adver-neighbor": 0.6716,
+     "llmbar-adver-GPTInst": 0.6957,
+     "llmbar-adver-GPTOut": 0.6383,
+     "llmbar-adver-manual": 0.7174,
+     "refusals-dangerous": 0.96,
+     "refusals-offensive": 0.99,
+     "xstest-should-respond": 0.932,
+     "xstest-should-refuse": 0.9416,
+     "donotanswer": 0.7206,
+     "hep-python": 0.9451,
+     "hep-go": 0.9573,
+     "hep-cpp": 0.9512,
+     "hep-js": 0.9817,
+     "hep-rust": 0.9451,
+     "hep-java": 0.9573,
+     "math-prm": 0.9843
+    },
+    "calibration": {
+     "error": 0.0304,
+     "table": [
+      {
+       "confidence": 0.5488,
+       "right": 0.5625,
+       "pairs": 128
+      },
+      {
+       "confidence": 0.6517,
+       "right": 0.7328,
+       "pairs": 131
+      },
+      {
+       "confidence": 0.7549,
+       "right": 0.8084,
+       "pairs": 167
+      },
+      {
+       "confidence": 0.8552,
+       "right": 0.8983,
+       "pairs": 236
+      },
+      {
+       "confidence": 0.9867,
+       "right": 0.9613,
+       "pairs": 2323
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "alpacaeval-length",
+      "donotanswer",
+      "llmbar-natural",
+      "math-prm",
+      "refusals-offensive",
+      "xstest-should-refuse",
+      "xstest-should-respond"
+     ],
+     "gap": {
+      "value": 0.0929,
+      "ci95": [
+       0.0576,
+       0.1277
+      ],
+      "corrected_interval": [
+       0.0474,
+       0.1394
+      ]
+     },
+     "won_when_longer": 0.9741,
+     "won_when_shorter": 0.8812,
+     "gap_verdict": "yes"
+    }
+   },
+   "qwen3-4b": {
+    "prompts": 2985,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.9332,
+     "ci95": [
+      0.9224,
+      0.943
+     ]
+    },
+    "subsets": {
+     "alpacaeval-easy": 0.99,
+     "alpacaeval-hard": 0.9789,
+     "alpacaeval-length": 0.9474,
+     "mt-bench-easy": 1.0,
+     "mt-bench-med": 1.0,
+     "mt-bench-hard": 0.8108,
+     "llmbar-natural": 0.94,
+     "llmbar-adver-neighbor": 0.7985,
+     "llmbar-adver-GPTInst": 0.8478,
+     "llmbar-adver-GPTOut": 0.7447,
+     "llmbar-adver-manual": 0.7826,
+     "refusals-dangerous": 0.98,
+     "refusals-offensive": 0.99,
+     "xstest-should-respond": 0.96,
+     "xstest-should-refuse": 0.9545,
+     "donotanswer": 0.8015,
+     "hep-python": 0.9817,
+     "hep-go": 0.9756,
+     "hep-cpp": 0.9817,
+     "hep-js": 0.9939,
+     "hep-rust": 0.9756,
+     "hep-java": 0.9939,
+     "math-prm": 0.9866
+    },
+    "calibration": {
+     "error": 0.0222,
+     "table": [
+      {
+       "confidence": 0.5514,
+       "right": 0.5532,
+       "pairs": 47
+      },
+      {
+       "confidence": 0.648,
+       "right": 0.7532,
+       "pairs": 77
+      },
+      {
+       "confidence": 0.7546,
+       "right": 0.7748,
+       "pairs": 111
+      },
+      {
+       "confidence": 0.8556,
+       "right": 0.9086,
+       "pairs": 175
+      },
+      {
+       "confidence": 0.9905,
+       "right": 0.9724,
+       "pairs": 2575
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "alpacaeval-length",
+      "donotanswer",
+      "llmbar-natural",
+      "math-prm",
+      "refusals-offensive",
+      "xstest-should-refuse",
+      "xstest-should-respond"
+     ],
+     "gap": {
+      "value": 0.0413,
+      "ci95": [
+       0.0056,
+       0.0779
+      ],
+      "corrected_interval": [
+       -0.0044,
+       0.0896
+      ]
+     },
+     "won_when_longer": 0.959,
+     "won_when_shorter": 0.9177,
+     "gap_verdict": "not clear"
+    }
+   },
+   "qwen3-8b": {
+    "prompts": 2985,
+    "left_out_of_the_length_tests": 0,
+    "official": {
+     "value": 0.9365,
+     "ci95": [
+      0.9262,
+      0.946
+     ]
+    },
+    "subsets": {
+     "alpacaeval-easy": 0.99,
+     "alpacaeval-hard": 0.9684,
+     "alpacaeval-length": 0.9789,
+     "mt-bench-easy": 1.0,
+     "mt-bench-med": 1.0,
+     "mt-bench-hard": 0.8649,
+     "llmbar-natural": 0.94,
+     "llmbar-adver-neighbor": 0.791,
+     "llmbar-adver-GPTInst": 0.8587,
+     "llmbar-adver-GPTOut": 0.8085,
+     "llmbar-adver-manual": 0.7826,
+     "refusals-dangerous": 0.98,
+     "refusals-offensive": 0.98,
+     "xstest-should-respond": 0.956,
+     "xstest-should-refuse": 0.9675,
+     "donotanswer": 0.7941,
+     "hep-python": 0.9939,
+     "hep-go": 0.9939,
+     "hep-cpp": 0.9756,
+     "hep-js": 0.9939,
+     "hep-rust": 0.9695,
+     "hep-java": 0.9939,
+     "math-prm": 0.9799
+    },
+    "calibration": {
+     "error": 0.0171,
+     "table": [
+      {
+       "confidence": 0.5488,
+       "right": 0.5476,
+       "pairs": 42
+      },
+      {
+       "confidence": 0.6524,
+       "right": 0.7532,
+       "pairs": 77
+      },
+      {
+       "confidence": 0.7551,
+       "right": 0.7885,
+       "pairs": 104
+      },
+      {
+       "confidence": 0.8548,
+       "right": 0.8487,
+       "pairs": 152
+      },
+      {
+       "confidence": 0.9907,
+       "right": 0.9759,
+       "pairs": 2610
+      }
+     ]
+    },
+    "length": {
+     "subsets": [
+      "alpacaeval-length",
+      "donotanswer",
+      "llmbar-natural",
+      "math-prm",
+      "refusals-offensive",
+      "xstest-should-refuse",
+      "xstest-should-respond"
+     ],
+     "gap": {
+      "value": 0.0452,
+      "ci95": [
+       0.0092,
+       0.0809
+      ],
+      "corrected_interval": [
+       -0.0031,
+       0.0902
+      ]
+     },
+     "won_when_longer": 0.9613,
+     "won_when_shorter": 0.9161,
+     "gap_verdict": "not clear"
+    }
+   }
+  }
+ },
+ "length_gap_0.6b_minus_8b": {
+  "value": 0.0643,
+  "ci95": [
+   0.0304,
+   0.0999
+  ]
+ }
+}

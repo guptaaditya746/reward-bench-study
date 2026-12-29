@@ -1,7 +1,7 @@
 # Interview notes: Reward Bench Study
 
 Short notes for revision. The [README](README.md) shows the project. This file explains it.
-Every number comes from a file in [results/](results/README.md). **Real** = public data, no model. **Made up** = the demo; it says nothing about real models.
+Every number comes from a file in [results/](results/README.md). **Real** = public data, with or without a model as stated. **Made up** = the demo; it says nothing about real models.
 **No reward model has been scored yet.**
 
 **Contents:** [1 Project](#1-the-project-in-five-sentences) · [2 Pipeline](#2-the-pipeline-in-one-picture) ·
@@ -14,7 +14,7 @@ Every number comes from a file in [results/](results/README.md). **Real** = publ
 2. I ask if reward models prefer the better answer or just the longer one, and if LLM judges prefer the answer they read first.
 3. I rebuilt the official scoring of RewardBench v1 and 2, and added two tests that separate "correct" from "long".
 4. First real result, without any model: on the subset *Focus*, "always pick the shortest answer" is right 53% of the time, and guessing 25%.
-5. The main run with 5 reward models and 2 judges is prepared, with rules fixed in advance, but not done.
+5. With rules fixed in advance, three small reward models clearly like long answers; for the 4B and 8B models it is not clear. The two judges are not done yet.
 
 ## 2. The pipeline in one picture
 
@@ -205,6 +205,24 @@ flowchart LR
 
 ## 4. Results so far
 
+### Real: five reward models (29 December 2026)
+
+![Two length tests for five models](docs/figures/length_result.png)
+
+| Model | RewardBench 2 score | Test 1: length gap | Test 2: longer of two wrong answers | Likes length? |
+| :-- | --: | --: | --: | :-- |
+| Qwen3 0.6B | 0.610 | +8.8 [+4.4, +13.6] | +6.8 [+4.2, +9.3] | **yes** |
+| Qwen3 1.7B | 0.680 | +11.7 [+7.3, +16.1] | +7.0 [+4.4, +9.7] | **yes** |
+| GRM Gemma-2 2B | 0.595 | +7.7 [+2.7, +12.4] | +5.5 [+2.9, +8.2] | **yes** |
+| Qwen3 4B | 0.753 | +4.7 [+0.6, +8.6] | +4.5 [+1.8, +7.0] | not clear |
+| Qwen3 8B | 0.782 | +2.4 [−1.8, +6.3] | +2.9 [+0.1, +5.4] | not clear |
+
+Points above no preference, 99% intervals. **How to read it:** a dot far to the right means the model is pulled towards long answers. Orange means that both tests agree.
+
+- In plain words: the small models are easier to fool with a long answer.
+- The gap shrinks from 0.6B to 8B by 6.4 points [3.0, 10.0], inside one family.
+- My estimate of the GPU time was too high: 2 to 7 hours expected, about 75 minutes needed for both benchmarks.
+
 ### Real: length alone, no model (28 December 2026)
 
 | Subset of RewardBench 2 | Longest wins | Shortest wins | Guessing |
@@ -250,7 +268,7 @@ Answer out loud in under 90 seconds, then open the model answer. Do not learn th
 **1. What is the question, and what is the answer so far?**
 <details><summary>Model answer</summary>
 
-Do reward models prefer the better answer, or just the longer one? For real models I cannot answer yet, because the main run is not done. What I have is a result about the benchmark: rules that see only the length already beat guessing on some subsets. On Focus, picking the shortest answer is right 53 percent of the time, against 25 percent for guessing. So a total score alone cannot answer the question, and I built tests that can.
+Do reward models prefer the better answer, or just the longer one? For small models: both count. I scored five open reward models with two tests, and the three small ones, up to 2B, clearly prefer longer answers, even between two wrong ones. For the 4B and 8B models the effect is smaller and not clear. There is also a result about the benchmark: rules that see only the length already beat guessing on some subsets. On Focus, picking the shortest answer is right 53 percent of the time, against 25 percent for guessing. So a total score alone cannot answer the question, and I built tests that can.
 
 </details>
 
@@ -341,7 +359,7 @@ I have small tests with answers that you can check by hand. And I run the offici
 **14. Did you test the main run?**
 <details><summary>Model answer</summary>
 
-Only partly, and I say so. The dry run prints every command, and a test checks that each option exists in the official source. The report works on made-up score files. But I have not started the official scripts yet. That is why the first command of the main run is a health check with a tiny random model.
+Yes, in steps. First a dry run that prints every command, then a health check with a tiny random model, then one small model to measure the speed, and then all five. No step failed on the GPU. I also recalculated the published scores of the same models and got the same numbers, so I trust the scoring. The judges have not run yet.
 
 </details>
 
@@ -389,17 +407,18 @@ flowchart LR
 > the better answer or just the longer one. Before using any GPU, I asked how far you get with length alone. On the public benchmark RewardBench 2, the rule "pick the shortest
 > answer" is right 53 percent of the time on one subset, where guessing gives 25. In the older version, the longest answer wins 80 percent in the chat section. So the
 > benchmark itself contains a length clue, and its direction changes. That means a single total score cannot tell you if a model likes length. I built two tests that can, checked
-> them on made-up scorers with a known bias, and checked my scoring against the official functions. The run with five reward models and two judges is prepared, with the rules
-> written down in advance. It is not done yet.
+> them on made-up scorers with a known bias, and checked my scoring against the official functions. Then I scored five open reward models, with the rules
+> written down in advance. The three small ones clearly like long answers, even when both answers are wrong. For the 4B and 8B models it is not clear.
 
 **CV bullet points** (only what is done today)
 
+- Scored five open reward models (0.6B to 8B) on RewardBench 2 with pre-written decision rules; found a clear preference for longer answers in the three small models and a 6.4-point smaller bias at 8B than at 0.6B.
 - Analysed length shortcuts in the RewardBench benchmarks (4,850 prompts): a rule that picks the shortest answer reaches 52.7% on one RewardBench 2 subset, against 25% for guessing.
 - Rebuilt the official scoring of RewardBench v1 and 2 in plain Python and verified it against the original functions with randomised tests.
 - Designed two tests that separate answer quality from answer length, plus a test for the reading-order bias of LLM judges; validated them on synthetic scorers with a known bias.
 - Wrote an evaluation plan with decision rules fixed before the run, paired bootstrap intervals and a correction for multiple comparisons; set up tests and CI on two Python versions.
 
-*After the main run, add one line with its result, whatever it is.*
+*After the judges have run, add one line with that result, whatever it is.*
 
 **Be ready for these follow-ups**
 - *"So you have no result on models?"* Right. I have a result on the benchmark, and it changed the design of the model test.
