@@ -7,7 +7,7 @@ Every result in `README.md` and `NOTES.md` comes from a file here.
 | `length_baseline.json` | Official scores of "longest wins", "shortest wins" and random guessing; how often the correct answer is longer | **real result, no model**, averages only | `python scripts/length_baseline.py --download` (10 s) |
 | `example.json` | The museum example of the README | made up by hand | `python scripts/example.py` |
 | `demo/` | Output of the demo | made-up data and scorers | `python scripts/demo.py --out results/demo` |
-| `main_run/` | Totals of five reward models on both benchmarks, and of the published scores. The judges are missing | **real result, 29 December 2026**, totals only | `python scripts/run_main.py --run` |
+| `main_run/` | Totals of five reward models on both benchmarks, and of the published scores. The judges are missing (2 of 8 passes done) | **real result, 29 December 2026**, totals only | `python scripts/run_main.py --run` |
 
 **Data versions.** `length_baseline.json` names the exact revision of each dataset. The script checks the SHA-256 of each file.
 

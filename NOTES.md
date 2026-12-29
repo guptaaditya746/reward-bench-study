@@ -14,7 +14,7 @@ Every number comes from a file in [results/](results/README.md). **Real** = publ
 2. I ask if reward models prefer the better answer or just the longer one, and if LLM judges prefer the answer they read first.
 3. I rebuilt the official scoring of RewardBench v1 and 2, and added two tests that separate "correct" from "long".
 4. First real result, without any model: on the subset *Focus*, "always pick the shortest answer" is right 53% of the time, and guessing 25%.
-5. With rules fixed in advance, three small reward models clearly like long answers; for the 4B and 8B models it is not clear. The two judges are not done yet.
+5. With rules fixed in advance, three small reward models clearly like long answers; for the 4B and 8B models it is not clear. The two judges are not done yet: the small one has finished 2 of 4 passes.
 
 ## 2. The pipeline in one picture
 
@@ -254,7 +254,7 @@ Points above no preference, 99% intervals. **How to read it:** a dot far to the 
 
 ## 5. Limits
 
-- **No reward model and no judge has been scored.** Nothing here says that a real model likes length.
+- **No judge result yet.** The small judge has finished 2 of 4 passes, about 28 minutes each. The rule needs all 4, so I do not look at half a result. The 7B judge has not started.
 - **The launcher is not proven.** The dry run works, and its options were compared with the official source. The official scripts themselves have not been started.
 - **Characters are not tokens,** and length is only one simple property of a text. Lists, headings and tone may matter too.
 - **The length tests compare existing answers.** A stronger test would take one answer and make it longer without adding content.

@@ -23,7 +23,7 @@ On the subset *Focus*, the rule "always pick the shortest answer" is right 53% o
 | Baselines without a model, on the public data | **done, real result** (below) |
 | Tests for length, reading order and calibration | done, checked on made-up scorers |
 | Scores of 5 reward models with the official package | **done, real result** (below) |
-| Scores of 2 judges, reading order | **not done** |
+| Scores of 2 judges, reading order | **not done:** the small judge has finished 2 of its 4 passes. No numbers until all 4 are there |
 
 ## Real result: do reward models like long answers?
 
