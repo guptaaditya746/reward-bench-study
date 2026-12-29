@@ -1,0 +1,15 @@
+{
+  "project": "reward-bench-study",
+  "title": "Reading order in LLM judges",
+  "parameter": "number of matched calls",
+  "grid": [
+    4,
+    8,
+    12
+  ],
+  "metric": "answer accuracy",
+  "direction": "max",
+  "group": "prompt family",
+  "baseline": "fixed-order repeated judgments",
+  "candidate": "balanced rotations"
+}

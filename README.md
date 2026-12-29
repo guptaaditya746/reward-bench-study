@@ -1,5 +1,7 @@
 <h1 align="center">Reward Bench Study</h1>
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 <p align="center"><i>Do reward models prefer the better answer, or just the longer one?<br/>And do LLM judges prefer the answer they read first?</i></p>
 
 <p align="center"><img alt="status: reward models scored, judges open" src="https://img.shields.io/badge/status-reward%20models%20scored,%20judges%20open-blue"> <img alt="benchmark: RewardBench" src="https://img.shields.io/badge/benchmark-RewardBench%20v1%20and%202-4c6ef5"> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
